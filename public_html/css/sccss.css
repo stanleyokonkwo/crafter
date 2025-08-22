@@ -1,0 +1,65 @@
+/* Enter Your Custom CSS Here */
+
+.et_project_meta {
+  display: none;
+}
+
+.et_project_categories {
+  display: none;
+}
+
+#main-footer {
+  background-color: #222358 !important;
+}
+
+.et_pb_section {
+  padding: 0px !important;
+  }
+
+.et_pb_fullwidth_header {
+  padding: 20px 0 !important;
+}
+
+.et_boxed_layout #page-container {
+    margin-top: 20px;
+  }
+
+#top-header {
+  display: none;
+}
+
+#main-header nav#top-menu-nav {
+  padding-top: 25px !important;
+}
+
+.et_pb_column_1_2 .et_pb_widget_area_left .et_pb_widget, .et_pb_column_1_2 .et_pb_widget_area_right .et_pb_widget {
+  width: 100%;
+}
+
+h4 {
+  font-size: 16px !important;
+}
+
+.srp-widget-title {
+  font-size: 26px !important;
+  margin:  0 0 10px 0;
+}
+
+.footer-widget {
+  color: #000;
+}
+
+#main-footer {
+  background-color: #fff !important;
+  color: #000;
+   border-top: 1px solid #e5e5e5;
+}
+
+.srp-content-box {
+   width: 100%;
+}
+
+#footer-widgets .footer-widget li::before
+{
+		border-style: none;
+}

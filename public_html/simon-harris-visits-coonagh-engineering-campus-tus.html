@@ -1,0 +1,802 @@
+<!DOCTYPE html><html lang="en-US"><head> <script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,initializeOnLoaded:function(o){gform.domLoaded&&gform.scriptsLoaded?o():!gform.domLoaded&&gform.scriptsLoaded?window.addEventListener("DOMContentLoaded",o):document.addEventListener("gform_main_scripts_loaded",o)},hooks:{action:{},filter:{}},addAction:function(o,n,r,t){gform.addHook("action",o,n,r,t)},addFilter:function(o,n,r,t){gform.addHook("filter",o,n,r,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,n){gform.removeHook("action",o,n)},removeFilter:function(o,n,r){gform.removeHook("filter",o,n,r)},addHook:function(o,n,r,t,i){null==gform.hooks[o][n]&&(gform.hooks[o][n]=[]);var e=gform.hooks[o][n];null==i&&(i=n+"_"+e.length),gform.hooks[o][n].push({tag:i,callable:r,priority:t=null==t?10:t})},doHook:function(n,o,r){var t;if(r=Array.prototype.slice.call(r,1),null!=gform.hooks[n][o]&&((o=gform.hooks[n][o]).sort(function(o,n){return o.priority-n.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==n?t.apply(null,r):r[0]=t.apply(null,r)})),"filter"==n)return r[0]},removeHook:function(o,n,t,i){var r;null!=gform.hooks[o][n]&&(r=(r=gform.hooks[o][n]).filter(function(o,n,r){return!!(null!=i&&i!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][n]=r)}});
+</script>
+<meta charset="UTF-8"><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>class RocketLazyLoadScripts{constructor(){this.triggerEvents=["keydown","mousedown","mousemove","touchmove","touchstart","touchend","wheel"],this.userEventHandler=this._triggerListener.bind(this),this.touchStartHandler=this._onTouchStart.bind(this),this.touchMoveHandler=this._onTouchMove.bind(this),this.touchEndHandler=this._onTouchEnd.bind(this),this.clickHandler=this._onClick.bind(this),this.interceptedClicks=[],window.addEventListener("pageshow",(e=>{this.persisted=e.persisted})),window.addEventListener("DOMContentLoaded",(()=>{this._preconnect3rdParties()})),this.delayedScripts={normal:[],async:[],defer:[]},this.allJQueries=[]}_addUserInteractionListener(e){document.hidden?e._triggerListener():(this.triggerEvents.forEach((t=>window.addEventListener(t,e.userEventHandler,{passive:!0}))),window.addEventListener("touchstart",e.touchStartHandler,{passive:!0}),window.addEventListener("mousedown",e.touchStartHandler),document.addEventListener("visibilitychange",e.userEventHandler))}_removeUserInteractionListener(){this.triggerEvents.forEach((e=>window.removeEventListener(e,this.userEventHandler,{passive:!0}))),document.removeEventListener("visibilitychange",this.userEventHandler)}_onTouchStart(e){"HTML"!==e.target.tagName&&(window.addEventListener("touchend",this.touchEndHandler),window.addEventListener("mouseup",this.touchEndHandler),window.addEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.addEventListener("mousemove",this.touchMoveHandler),e.target.addEventListener("click",this.clickHandler),this._renameDOMAttribute(e.target,"onclick","rocket-onclick"))}_onTouchMove(e){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler),e.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(e.target,"rocket-onclick","onclick")}_onTouchEnd(e){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler)}_onClick(e){e.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(e.target,"rocket-onclick","onclick"),this.interceptedClicks.push(e),e.preventDefault(),e.stopPropagation(),e.stopImmediatePropagation()}_replayClicks(){window.removeEventListener("touchstart",this.touchStartHandler,{passive:!0}),window.removeEventListener("mousedown",this.touchStartHandler),this.interceptedClicks.forEach((e=>{e.target.dispatchEvent(new MouseEvent("click",{view:e.view,bubbles:!0,cancelable:!0}))}))}_renameDOMAttribute(e,t,n){e.hasAttribute&&e.hasAttribute(t)&&(event.target.setAttribute(n,event.target.getAttribute(t)),event.target.removeAttribute(t))}_triggerListener(){this._removeUserInteractionListener(this),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",this._loadEverythingNow.bind(this)):this._loadEverythingNow()}_preconnect3rdParties(){let e=[];document.querySelectorAll("script[type=rocketlazyloadscript]").forEach((t=>{if(t.hasAttribute("src")){const n=new URL(t.src).origin;n!==location.origin&&e.push({src:n,crossOrigin:t.crossOrigin||"module"===t.getAttribute("data-rocket-type")})}})),e=[...new Map(e.map((e=>[JSON.stringify(e),e]))).values()],this._batchInjectResourceHints(e,"preconnect")}async _loadEverythingNow(){this.lastBreath=Date.now(),this._delayEventListeners(),this._delayJQueryReady(this),this._handleDocumentWrite(),this._registerAllDelayedScripts(),this._preloadAllScripts(),await this._loadScriptsFromList(this.delayedScripts.normal),await this._loadScriptsFromList(this.delayedScripts.defer),await this._loadScriptsFromList(this.delayedScripts.async);try{await this._triggerDOMContentLoaded(),await this._triggerWindowLoad()}catch(e){}window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this._replayClicks()}_registerAllDelayedScripts(){document.querySelectorAll("script[type=rocketlazyloadscript]").forEach((e=>{e.hasAttribute("src")?e.hasAttribute("async")&&!1!==e.async?this.delayedScripts.async.push(e):e.hasAttribute("defer")&&!1!==e.defer||"module"===e.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(e):this.delayedScripts.normal.push(e):this.delayedScripts.normal.push(e)}))}async _transformScript(e){return await this._littleBreath(),new Promise((t=>{const n=document.createElement("script");[...e.attributes].forEach((e=>{let t=e.nodeName;"type"!==t&&("data-rocket-type"===t&&(t="type"),n.setAttribute(t,e.nodeValue))})),e.hasAttribute("src")?(n.addEventListener("load",t),n.addEventListener("error",t)):(n.text=e.text,t());try{e.parentNode.replaceChild(n,e)}catch(e){t()}}))}async _loadScriptsFromList(e){const t=e.shift();return t?(await this._transformScript(t),this._loadScriptsFromList(e)):Promise.resolve()}_preloadAllScripts(){this._batchInjectResourceHints([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}_batchInjectResourceHints(e,t){var n=document.createDocumentFragment();e.forEach((e=>{if(e.src){const i=document.createElement("link");i.href=e.src,i.rel=t,"preconnect"!==t&&(i.as="script"),e.getAttribute&&"module"===e.getAttribute("data-rocket-type")&&(i.crossOrigin=!0),e.crossOrigin&&(i.crossOrigin=e.crossOrigin),n.appendChild(i)}})),document.head.appendChild(n)}_delayEventListeners(){let e={};function t(t,n){!function(t){function n(n){return e[t].eventsToRewrite.indexOf(n)>=0?"rocket-"+n:n}e[t]||(e[t]={originalFunctions:{add:t.addEventListener,remove:t.removeEventListener},eventsToRewrite:[]},t.addEventListener=function(){arguments[0]=n(arguments[0]),e[t].originalFunctions.add.apply(t,arguments)},t.removeEventListener=function(){arguments[0]=n(arguments[0]),e[t].originalFunctions.remove.apply(t,arguments)})}(t),e[t].eventsToRewrite.push(n)}function n(e,t){let n=e[t];Object.defineProperty(e,t,{get:()=>n||function(){},set(i){e["rocket"+t]=n=i}})}t(document,"DOMContentLoaded"),t(window,"DOMContentLoaded"),t(window,"load"),t(window,"pageshow"),t(document,"readystatechange"),n(document,"onreadystatechange"),n(window,"onload"),n(window,"onpageshow")}_delayJQueryReady(e){let t=window.jQuery;Object.defineProperty(window,"jQuery",{get:()=>t,set(n){if(n&&n.fn&&!e.allJQueries.includes(n)){n.fn.ready=n.fn.init.prototype.ready=function(t){e.domReadyFired?t.bind(document)(n):document.addEventListener("rocket-DOMContentLoaded",(()=>t.bind(document)(n)))};const t=n.fn.on;n.fn.on=n.fn.init.prototype.on=function(){if(this[0]===window){function e(e){return e.split(" ").map((e=>"load"===e||0===e.indexOf("load.")?"rocket-jquery-load":e)).join(" ")}"string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=e(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach((t=>{delete Object.assign(arguments[0],{[e(t)]:arguments[0][t]})[t]}))}return t.apply(this,arguments),this},e.allJQueries.push(n)}t=n}})}async _triggerDOMContentLoaded(){this.domReadyFired=!0,await this._littleBreath(),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),window.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),document.dispatchEvent(new Event("rocket-readystatechange")),await this._littleBreath(),document.rocketonreadystatechange&&document.rocketonreadystatechange()}async _triggerWindowLoad(){await this._littleBreath(),window.dispatchEvent(new Event("rocket-load")),await this._littleBreath(),window.rocketonload&&window.rocketonload(),await this._littleBreath(),this.allJQueries.forEach((e=>e(window).trigger("rocket-jquery-load"))),await this._littleBreath();const e=new Event("rocket-pageshow");e.persisted=this.persisted,window.dispatchEvent(e),await this._littleBreath(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}_handleDocumentWrite(){const e=new Map;document.write=document.writeln=function(t){const n=document.currentScript,i=document.createRange(),r=n.parentElement;let o=e.get(n);void 0===o&&(o=n.nextSibling,e.set(n,o));const s=document.createDocumentFragment();i.setStart(s,0),s.appendChild(i.createContextualFragment(t)),r.insertBefore(s,o)}}async _littleBreath(){Date.now()-this.lastBreath>45&&(await this._requestAnimFrame(),this.lastBreath=Date.now())}async _requestAnimFrame(){return document.hidden?new Promise((e=>setTimeout(e))):new Promise((e=>requestAnimationFrame(e)))}static run(){const e=new RocketLazyLoadScripts;e._addUserInteractionListener(e)}}RocketLazyLoadScripts.run();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+	 <link rel="profile" href="https://gmpg.org/xfn/11"> 
+	 <link rel="preload" href="https://www.monami.ie/wp-content/astra-local-fonts/open-sans/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTS-muw.woff2" as="font" type="font/woff2" crossorigin=""><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+	<!-- This site is optimized with the Yoast SEO plugin v23.4 - https://yoast.com/wordpress/plugins/seo/ -->
+	<title>Simon Harris Visits Coonagh Engineering Campus, TUS! - Monami Construction Ireland</title>
+	<link rel="canonical" href="https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Simon Harris Visits Coonagh Engineering Campus, TUS! - Monami Construction Ireland">
+	<meta property="og:description" content="Minister for Further &amp; Higher Education, Research, Innovation &amp; Science, Simon Harris visited our site at the Coonagh Campus, TUS. The Coonagh Campus will create a centre of excellence for manufacturing and other engineering activities in the region. The €24 million facility will allow for the expansion of technical workshop spaces, teaching spaces and social […]">
+	<meta property="og:url" content="https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/">
+	<meta property="og:site_name" content="Monami Construction Ireland">
+	<meta property="article:published_time" content="2023-06-26T09:19:17+00:00">
+	<meta property="article:modified_time" content="2023-06-29T12:02:10+00:00">
+	<meta property="og:image" content="images/Min-Harris-Coonagh-007-scaled.jpg">
+	<meta property="og:image:width" content="2560">
+	<meta property="og:image:height" content="1734">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta name="author" content="Calum Bond">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:label1" content="Written by">
+	<meta name="twitter:data1" content="Calum Bond">
+	<meta name="twitter:label2" content="Est. reading time">
+	<meta name="twitter:data2" content="2 minutes">
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/#article","isPartOf":{"@id":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/"},"author":{"name":"Calum Bond","@id":"https://www.monami.ie/#/schema/person/7072327c39668ae5201e2ff1d1f999d6"},"headline":"Simon Harris Visits Coonagh Engineering Campus, TUS!","datePublished":"2023-06-26T09:19:17+00:00","dateModified":"2023-06-29T12:02:10+00:00","mainEntityOfPage":{"@id":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/"},"wordCount":221,"commentCount":0,"publisher":{"@id":"https://www.monami.ie/#organization"},"image":{"@id":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/#primaryimage"},"thumbnailUrl":"https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-scaled.jpg","articleSection":["News"],"inLanguage":"en-US","potentialAction":[{"@type":"CommentAction","name":"Comment","target":["https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/#respond"]}]},{"@type":"WebPage","@id":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/","url":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/","name":"Simon Harris Visits Coonagh Engineering Campus, TUS! - Monami Construction Ireland","isPartOf":{"@id":"https://www.monami.ie/#website"},"primaryImageOfPage":{"@id":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/#primaryimage"},"image":{"@id":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/#primaryimage"},"thumbnailUrl":"https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-scaled.jpg","datePublished":"2023-06-26T09:19:17+00:00","dateModified":"2023-06-29T12:02:10+00:00","breadcrumb":{"@id":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/#primaryimage","url":"https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-scaled.jpg","contentUrl":"https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-scaled.jpg","width":2560,"height":1734},{"@type":"BreadcrumbList","@id":"https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.monami.ie/"},{"@type":"ListItem","position":2,"name":"Simon Harris Visits Coonagh Engineering Campus, TUS!"}]},{"@type":"WebSite","@id":"https://www.monami.ie/#website","url":"https://www.monami.ie/","name":"Monami Construction","description":"Building Contractors Ireland","publisher":{"@id":"https://www.monami.ie/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.monami.ie/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https://www.monami.ie/#organization","name":"Monami Construction","url":"https://www.monami.ie/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https://www.monami.ie/#/schema/logo/image/","url":"https://www.monami.ie/wp-content/uploads/monami-logo-new.png","contentUrl":"https://www.monami.ie/wp-content/uploads/monami-logo-new.png","width":181,"height":66,"caption":"Monami Construction"},"image":{"@id":"https://www.monami.ie/#/schema/logo/image/"}},{"@type":"Person","@id":"https://www.monami.ie/#/schema/person/7072327c39668ae5201e2ff1d1f999d6","name":"Calum Bond","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https://www.monami.ie/#/schema/person/image/","url":"https://secure.gravatar.com/avatar/8818db296c6a3d66cd5a0c7cf84054a1?s=96&d=mm&r=g","contentUrl":"https://secure.gravatar.com/avatar/8818db296c6a3d66cd5a0c7cf84054a1?s=96&d=mm&r=g","caption":"Calum Bond"},"url":"https://www.monami.ie/author/cbond/"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel="alternate" type="application/rss+xml" title="Monami Construction Ireland » Feed" href="https://www.monami.ie/feed/">
+<link rel="alternate" type="application/rss+xml" title="Monami Construction Ireland » Comments Feed" href="https://www.monami.ie/comments/feed/">
+<link rel="alternate" type="application/rss+xml" title="Monami Construction Ireland » Simon Harris Visits Coonagh Engineering Campus, TUS! Comments Feed" href="https://www.monami.ie/2023/simon-harris-visits-coonagh-engineering-campus-tus/feed/">
+<link rel="preload" href="https://www.monami.ie/wp-content/plugins/bb-plugin/fonts/fontawesome/5.15.4/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://www.monami.ie/wp-content/plugins/bb-plugin/fonts/fontawesome/5.15.4/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<script type="rocketlazyloadscript">
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/15.0.3\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/15.0.3\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/www.monami.ie\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.6.2"}};
+/*! This file is auto-generated */
+!function(i,n){var o,s,e;function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data),r=(e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0),new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data));return t.every(function(e,t){return e===r[t]})}function u(e,t,n){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\uddfa\ud83c\uddf3","\ud83c\uddfa\u200b\ud83c\uddf3")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!n(e,"\ud83d\udc26\u200d\u2b1b","\ud83d\udc26\u200b\u2b1b")}return!1}function f(e,t,n){var r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):i.createElement("canvas"),a=r.getContext("2d",{willReadFrequently:!0}),o=(a.textBaseline="top",a.font="600 32px Arial",{});return e.forEach(function(e){o[e]=t(a,e,n)}),o}function t(e){var t=i.createElement("script");t.src=e,t.defer=!0,i.head.appendChild(t)}"undefined"!=typeof Promise&&(o="wpEmojiSettingsSupports",s=["flag","emoji"],n.supports={everything:!0,everythingExceptFlag:!0},e=new Promise(function(e){i.addEventListener("DOMContentLoaded",e,{once:!0})}),new Promise(function(t){var n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(s),u.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"}),a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=function(e){c(n=e.data),a.terminate(),t(n)})}catch(e){}c(n=f(s,u,p))}t(n)}).then(function(e){for(var t in e)n.supports[t]=e[t],n.supports.everything=n.supports.everything&&n.supports[t],"flag"!==t&&(n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&n.supports[t]);n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&!n.supports.flag,n.DOMReady=!1,n.readyCallback=function(){n.DOMReady=!0}}).then(function(){return e}).then(function(){var e;n.supports.everything||(n.readyCallback(),(e=n.source||{}).concatemoji?t(e.concatemoji):e.wpemoji&&e.twemoji&&(t(e.twemoji),t(e.wpemoji)))}))}((window,document),window._wpemojiSettings);
+</script>
+<link rel="stylesheet" id="astra-theme-css-css" href="css/main.min.css" media="all">
+<link rel="stylesheet" id="astra-theme-dynamic-css" href="css/astra-theme-dynamic-css-post-11912.css" media="all">
+<link rel="stylesheet" id="astra-bb-builder-css" href="css/bb-plugin.min.css" media="all">
+<link rel="stylesheet" id="astra-google-fonts-css" href="css/astra-local-fonts.css" media="all">
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link rel="stylesheet" id="wp-block-library-css" href="css/style.min.css" media="all">
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--ast-global-color-0: var(--ast-global-color-0);--wp--preset--color--ast-global-color-1: var(--ast-global-color-1);--wp--preset--color--ast-global-color-2: var(--ast-global-color-2);--wp--preset--color--ast-global-color-3: var(--ast-global-color-3);--wp--preset--color--ast-global-color-4: var(--ast-global-color-4);--wp--preset--color--ast-global-color-5: var(--ast-global-color-5);--wp--preset--color--ast-global-color-6: var(--ast-global-color-6);--wp--preset--color--ast-global-color-7: var(--ast-global-color-7);--wp--preset--color--ast-global-color-8: var(--ast-global-color-8);--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:root { --wp--style--global--content-size: var(--wp--custom--ast-content-width-size);--wp--style--global--wide-size: var(--wp--custom--ast-wide-width-size); }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 24px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 24px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 24px;}:root :where(.is-layout-grid){gap: 24px;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}a:where(:not(.wp-element-button)){text-decoration: none;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;line-height: inherit;padding: calc(0.667em + 2px) calc(1.333em + 2px);text-decoration: none;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-ast-global-color-0-color{color: var(--wp--preset--color--ast-global-color-0) !important;}.has-ast-global-color-1-color{color: var(--wp--preset--color--ast-global-color-1) !important;}.has-ast-global-color-2-color{color: var(--wp--preset--color--ast-global-color-2) !important;}.has-ast-global-color-3-color{color: var(--wp--preset--color--ast-global-color-3) !important;}.has-ast-global-color-4-color{color: var(--wp--preset--color--ast-global-color-4) !important;}.has-ast-global-color-5-color{color: var(--wp--preset--color--ast-global-color-5) !important;}.has-ast-global-color-6-color{color: var(--wp--preset--color--ast-global-color-6) !important;}.has-ast-global-color-7-color{color: var(--wp--preset--color--ast-global-color-7) !important;}.has-ast-global-color-8-color{color: var(--wp--preset--color--ast-global-color-8) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-ast-global-color-0-background-color{background-color: var(--wp--preset--color--ast-global-color-0) !important;}.has-ast-global-color-1-background-color{background-color: var(--wp--preset--color--ast-global-color-1) !important;}.has-ast-global-color-2-background-color{background-color: var(--wp--preset--color--ast-global-color-2) !important;}.has-ast-global-color-3-background-color{background-color: var(--wp--preset--color--ast-global-color-3) !important;}.has-ast-global-color-4-background-color{background-color: var(--wp--preset--color--ast-global-color-4) !important;}.has-ast-global-color-5-background-color{background-color: var(--wp--preset--color--ast-global-color-5) !important;}.has-ast-global-color-6-background-color{background-color: var(--wp--preset--color--ast-global-color-6) !important;}.has-ast-global-color-7-background-color{background-color: var(--wp--preset--color--ast-global-color-7) !important;}.has-ast-global-color-8-background-color{background-color: var(--wp--preset--color--ast-global-color-8) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-ast-global-color-0-border-color{border-color: var(--wp--preset--color--ast-global-color-0) !important;}.has-ast-global-color-1-border-color{border-color: var(--wp--preset--color--ast-global-color-1) !important;}.has-ast-global-color-2-border-color{border-color: var(--wp--preset--color--ast-global-color-2) !important;}.has-ast-global-color-3-border-color{border-color: var(--wp--preset--color--ast-global-color-3) !important;}.has-ast-global-color-4-border-color{border-color: var(--wp--preset--color--ast-global-color-4) !important;}.has-ast-global-color-5-border-color{border-color: var(--wp--preset--color--ast-global-color-5) !important;}.has-ast-global-color-6-border-color{border-color: var(--wp--preset--color--ast-global-color-6) !important;}.has-ast-global-color-7-border-color{border-color: var(--wp--preset--color--ast-global-color-7) !important;}.has-ast-global-color-8-border-color{border-color: var(--wp--preset--color--ast-global-color-8) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel="stylesheet" id="cmplz-general-css" href="css/cookieblocker.min.css" media="all">
+<link rel="stylesheet" id="font-awesome-5-css" href="css/all.min.css" media="all">
+<link rel="stylesheet" id="jquery-swiper-css" href="css/swiper.min.css" media="all">
+<link rel="stylesheet" id="ultimate-icons-css" href="css/style.css" media="all">
+<link rel="stylesheet" id="fl-builder-layout-bundle-bfcb0d68c45735a21f1100fa79d3ff4a-css" href="css/bfcb0d68c45735a21f1100fa79d3ff4a-layout-bundle.css" media="all">
+<link rel="stylesheet" id="astra-addon-css-css" href="css/astra-addon-66e16c7cd70405-49651483.css" media="all">
+<link rel="stylesheet" id="astra-addon-dynamic-css" href="css/astra-addon-dynamic-css-post-11912.css" media="all">
+<link rel="stylesheet" id="scss-css" href="css/sccss.css" media="all">
+<link rel="stylesheet" id="pp-animate-css" href="css/animate.min.css" media="all">
+<!--[if IE]>
+<script src="https://www.monami.ie/wp-content/themes/astra/assets/js/minified/flexibility.min.js?ver=4.8.1" id="astra-flexibility-js"></script>
+<script id="astra-flexibility-js-after">
+flexibility(document.documentElement);</script>
+<![endif]-->
+<script type="rocketlazyloadscript" src="js/jquery.min.js" id="jquery-core-js" defer=""></script>
+<script type="rocketlazyloadscript" src="js/jquery-migrate.min.js" id="jquery-migrate-js" defer=""></script>
+<link rel="https://api.w.org/" href="https://www.monami.ie/wp-json/"><link rel="alternate" title="JSON" type="application/json" href="https://www.monami.ie/wp-json/wp/v2/posts/11912"><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.monami.ie/xmlrpc.php?rsd">
+<meta name="generator" content="WordPress 6.6.2">
+<link rel="shortlink" href="https://www.monami.ie/?p=11912">
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.monami.ie/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.monami.ie%2F2023%2Fsimon-harris-visits-coonagh-engineering-campus-tus%2F">
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.monami.ie/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.monami.ie%2F2023%2Fsimon-harris-visits-coonagh-engineering-campus-tus%2F&amp;format=xml">
+		<script type="rocketlazyloadscript">
+			var bb_powerpack = {
+				search_term: '',
+				version: '2.37.6',
+				getAjaxUrl: function() { return atob( 'aHR0cHM6Ly93d3cubW9uYW1pLmllL3dwLWFkbWluL2FkbWluLWFqYXgucGhw' ); },
+				callback: function() {}
+			};
+		</script>
+					<style>.cmplz-hidden {
+					display: none !important;
+				}</style><link rel="icon" href="images/cropped-Monami-Logo-32x32.jpg" sizes="32x32">
+<link rel="icon" href="images/cropped-Monami-Logo-192x192.jpg" sizes="192x192">
+<link rel="apple-touch-icon" href="images/cropped-Monami-Logo-180x180.jpg">
+<meta name="msapplication-TileImage" content="https://www.monami.ie/wp-content/uploads/cropped-Monami-Logo-270x270.jpg">
+<style id="sccss">/* Enter Your Custom CSS Here */
+
+.et_project_meta {
+  display: none;
+}
+
+.et_project_categories {
+  display: none;
+}
+
+#main-footer {
+  background-color: #222358 !important;
+}
+
+.et_pb_section {
+  padding: 0px !important;
+  }
+
+.et_pb_fullwidth_header {
+  padding: 20px 0 !important;
+}
+
+.et_boxed_layout #page-container {
+    margin-top: 20px;
+  }
+
+#top-header {
+  display: none;
+}
+
+#main-header nav#top-menu-nav {
+  padding-top: 25px !important;
+}
+
+.et_pb_column_1_2 .et_pb_widget_area_left .et_pb_widget, .et_pb_column_1_2 .et_pb_widget_area_right .et_pb_widget {
+  width: 100%;
+}
+
+h4 {
+  font-size: 16px !important;
+}
+
+.srp-widget-title {
+  font-size: 26px !important;
+  margin:  0 0 10px 0;
+}
+
+.footer-widget {
+  color: #000;
+}
+
+#main-footer {
+  background-color: #fff !important;
+  color: #000;
+   border-top: 1px solid #e5e5e5;
+}
+
+.srp-content-box {
+   width: 100%;
+}
+
+#footer-widgets .footer-widget li::before
+{
+		border-style: none;
+}
+</style><noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript></head>
+
+<body data-cmplz="1" itemtype="https://schema.org/Blog" itemscope="itemscope" class="post-template-default single single-post postid-11912 single-format-standard fl-builder-2-8-3-6 fl-themer-1-4-10 fl-theme-builder-header fl-theme-builder-header-header fl-theme-builder-footer fl-theme-builder-footer-footer fl-theme-builder-singular fl-theme-builder-singular-post-layput ast-desktop ast-page-builder-template ast-no-sidebar astra-4.8.1 group-blog ast-blog-single-style-1 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header ast-full-width-layout ast-sticky-header-shrink ast-inherit-site-logo-sticky ast-normal-title-enabled astra-addon-4.8.1">
+
+<a class="skip-link screen-reader-text" href="#content" title="Skip to content">
+		Skip to content</a>
+
+<div class="hfeed site" id="page">
+	<header class="fl-builder-content fl-builder-content-2018 fl-builder-global-templates-locked" data-post-id="2018" data-type="header" data-sticky="1" data-sticky-on="desktop" data-sticky-breakpoint="medium" data-shrink="1" data-overlay="0" data-overlay-bg="transparent" data-shrink-image-height="50px" role="banner" itemscope="itemscope" itemtype="http://schema.org/WPHeader"><div class="fl-row fl-row-full-width fl-row-bg-color fl-node-zhitxjr2gvbu fl-row-default-height fl-row-align-center" data-node="zhitxjr2gvbu">
+	<div class="fl-row-content-wrap">
+		<div class="uabb-row-separator uabb-top-row-separator">
+</div>
+						<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-1ql36krwscxi fl-col-group-equal-height fl-col-group-align-center fl-col-group-custom-width" data-node="1ql36krwscxi">
+			<div class="fl-col fl-node-chy3v7kn2oga fl-col-small fl-col-small-custom-width" data-node="chy3v7kn2oga">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-photo fl-node-0fepmiou21zl" data-node="0fepmiou21zl">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-photo fl-photo-align-center" itemscope="" itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+				<a href="" target="_self" itemprop="url">
+				<img decoding="async" class="fl-photo-img wp-image-1523 size-full" src="images/Monami-Logo.png" alt="Monami Logo" itemprop="image" height="98" width="263" title="Monami Logo" data-no-lazy="1">
+				</a>
+					</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-y17n4l5hkwqc fl-col-small-custom-width" data-node="y17n4l5hkwqc">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-pp-advanced-menu fl-node-blf5gt6qy07r" data-node="blf5gt6qy07r">
+	<div class="fl-module-content fl-node-content">
+		<div class="pp-advanced-menu pp-advanced-menu-accordion-collapse pp-menu-default pp-menu-align-right pp-menu-position-below">
+   	   	<div class="pp-clear"></div>
+	<nav class="pp-menu-nav" aria-label="MainMenu" itemscope="itemscope" itemtype="https://schema.org/SiteNavigationElement">
+		
+		<ul id="menu-mainmenu" class="menu pp-advanced-menu-horizontal pp-toggle-arrows"><li id="menu-item-2031" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home"><a href="" class="menu-link"><span class="menu-item-text">Home</span></a></li><li id="menu-item-77" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="company.html" class="menu-link"><span class="menu-item-text">Our Company</span></a></li><li id="menu-item-11619" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="our-team.html" class="menu-link"><span class="menu-item-text">Our Team</span></a></li><li id="menu-item-79" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="projects.html" class="menu-link"><span class="menu-item-text">Our Projects</span></a></li><li id="menu-item-108" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="news.html" class="menu-link"><span class="menu-item-text">News</span></a></li><li id="menu-item-78" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children pp-has-submenu"><div class="pp-has-submenu-container"><a aria-expanded="false" href="services.html" class="menu-link"><span class="menu-item-text">Services<span class="pp-menu-toggle" tabindex="0" aria-expanded="false" aria-label="Services: submenu" role="button"></span></span></a></div><ul class="sub-menu">	<li id="menu-item-11056" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="services.html#contracting" class="menu-link"><span class="menu-item-text">Main Contracting</span></a></li>	<li id="menu-item-11057" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="services.html#FitOut" class="menu-link"><span class="menu-item-text">Fit Out &amp; Refurbishment</span></a></li>	<li id="menu-item-11058" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="services.html#Design" class="menu-link"><span class="menu-item-text">Design &amp; Build</span></a></li>	<li id="menu-item-11059" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="services.html#Conservation" class="menu-link"><span class="menu-item-text">Conservation &amp; Heritage</span></a></li></ul></li><li id="menu-item-11254" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="careers.html" class="menu-link"><span class="menu-item-text">Careers</span></a></li><li id="menu-item-83" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="contact-us.html" class="menu-link"><span class="menu-item-text">Contact us</span></a></li><li class="menu-item pp-menu-search-item">			<a href="javascript:void(0)" role="button" aria-label="Search">
+				<span class="menu-item-text"><i class="fas fa-search" aria-hidden="true"></i></span>
+			</a>
+			<div class="pp-search-form-wrap pp-search-form--style-minimal pp-search-form--button-type-icon">
+	<form class="pp-search-form" role="search" action="https://www.monami.ie" method="get" aria-label="Search form">
+				<div class="pp-search-form__container">
+									<label class="pp-screen-reader-text" for="pp-search-form__input-">
+				Search			</label>
+			<input id="pp-search-form__input-" placeholder="Search" class="pp-search-form__input" type="search" name="s" title="Search" value="">
+											</div>
+			</form>
+</div></li></ul>
+			</nav>
+</div>
+			<div class="pp-advanced-menu-mobile">
+			<button class="pp-advanced-menu-mobile-toggle hamburger" tabindex="0" aria-label="Menu">
+				<div class="pp-hamburger"><div class="pp-hamburger-box"><div class="pp-hamburger-inner"></div></div></div>			</button>
+			</div>
+			<div class="pp-advanced-menu pp-advanced-menu-accordion-collapse off-canvas pp-menu-position-below">
+	<div class="pp-clear"></div>
+	<nav class="pp-menu-nav pp-off-canvas-menu pp-menu-left" aria-label="MainMenu" itemscope="itemscope" itemtype="https://schema.org/SiteNavigationElement">
+		<a href="javascript:void(0)" class="pp-menu-close-btn" aria-label="Close the menu" role="button">×</a>
+
+		
+		<ul id="menu-mainmenu-1" class="menu pp-advanced-menu-horizontal pp-toggle-arrows"><li id="menu-item-2031" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home"><a href="" class="menu-link"><span class="menu-item-text">Home</span></a></li><li id="menu-item-77" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="company.html" class="menu-link"><span class="menu-item-text">Our Company</span></a></li><li id="menu-item-11619" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="our-team.html" class="menu-link"><span class="menu-item-text">Our Team</span></a></li><li id="menu-item-79" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="projects.html" class="menu-link"><span class="menu-item-text">Our Projects</span></a></li><li id="menu-item-108" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="news.html" class="menu-link"><span class="menu-item-text">News</span></a></li><li id="menu-item-78" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children pp-has-submenu"><div class="pp-has-submenu-container"><a aria-expanded="false" href="services.html" class="menu-link"><span class="menu-item-text">Services<span class="pp-menu-toggle" tabindex="0" aria-expanded="false" aria-label="Services: submenu" role="button"></span></span></a></div><ul class="sub-menu">	<li id="menu-item-11056" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="services.html#contracting" class="menu-link"><span class="menu-item-text">Main Contracting</span></a></li>	<li id="menu-item-11057" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="services.html#FitOut" class="menu-link"><span class="menu-item-text">Fit Out &amp; Refurbishment</span></a></li>	<li id="menu-item-11058" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="services.html#Design" class="menu-link"><span class="menu-item-text">Design &amp; Build</span></a></li>	<li id="menu-item-11059" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="services.html#Conservation" class="menu-link"><span class="menu-item-text">Conservation &amp; Heritage</span></a></li></ul></li><li id="menu-item-11254" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="careers.html" class="menu-link"><span class="menu-item-text">Careers</span></a></li><li id="menu-item-83" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="contact-us.html" class="menu-link"><span class="menu-item-text">Contact us</span></a></li><li class="menu-item pp-menu-search-item">			<a href="javascript:void(0)" role="button" aria-label="Search">
+				<span class="menu-item-text"><i class="fas fa-search" aria-hidden="true"></i></span>
+			</a>
+			<div class="pp-search-form-wrap pp-search-form--style-minimal pp-search-form--button-type-icon">
+	<form class="pp-search-form" role="search" action="https://www.monami.ie" method="get" aria-label="Search form">
+				<div class="pp-search-form__container">
+									<label class="pp-screen-reader-text" for="pp-search-form__input-">
+				Search			</label>
+			<input id="pp-search-form__input-" placeholder="Search" class="pp-search-form__input" type="search" name="s" title="Search" value="">
+											</div>
+			</form>
+</div></li></ul>
+			</nav>
+</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</header><div class="uabb-js-breakpoint" style="display: none;"></div>	<div id="content" class="site-content">
+		<div class="ast-container">
+					
+			<div id="primary" class="content-area primary">
+			<div class="fl-builder-content fl-builder-content-8316 fl-builder-global-templates-locked" data-post-id="8316"><div id="home" class="fl-row fl-row-full-width fl-row-bg-photo fl-node-60c9db0788d69 fl-row-custom-height fl-row-align-center fl-row-overlap-top fl-row-bg-overlay fl-row-bg-fixed" data-node="60c9db0788d69">
+	<div class="fl-row-content-wrap">
+		<div class="uabb-row-separator uabb-top-row-separator">
+</div>
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-60c9db0788d63" data-node="60c9db0788d63">
+			<div class="fl-col fl-node-60c9db0788d67" data-node="60c9db0788d67">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-60c9db0788d68 fl-animation fl-fade-right" data-node="60c9db0788d68" data-animation-delay="0" data-animation-duration="1">
+	<div class="fl-module-content fl-node-content">
+		<h1 class="fl-heading">
+		<span class="fl-heading-text">Simon Harris Visits Coonagh Engineering Campus, TUS!</span>
+	</h1>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-fixed-width fl-row-bg-none fl-node-5f60d17524968 fl-row-default-height fl-row-align-center" data-node="5f60d17524968">
+	<div class="fl-row-content-wrap">
+		<div class="uabb-row-separator uabb-top-row-separator">
+</div>
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-5f60d1752496f" data-node="5f60d1752496f">
+			<div class="fl-col fl-node-5f60d17524971 fl-col-has-cols" data-node="5f60d17524971">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-5f60d20f34709" data-node="5f60d20f34709">
+	<div class="fl-module-content fl-node-content">
+		<h2 class="fl-heading">
+		<span class="fl-heading-text">Simon Harris Visits Coonagh Engineering Campus, TUS!</span>
+	</h2>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-social-share fl-node-5f60da9536b1e" data-node="5f60da9536b1e">
+	<div class="fl-module-content fl-node-content">
+		<div class="uabb-social-share-wrap uabb-social-share-horizontal uabb-ss uabb-ss-column-auto uabb-ss-column-medium- uabb-ss-column-responsive-">
+<div class="uabb-social-share-link-wrap"><a class="uabb-social-share-link uabb-social-share-1" href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fwww.monami.ie%2F2023%2Fsimon-harris-visits-coonagh-engineering-campus-tus%2F" target="_blank" onclick="window.open(this.href,'social-share','left=20,top=20,width=500,height=500,toolbar=1,resizable=0');return false;"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+				<i class="ua-icon ua-icon-linkedin-with-circle"></i>
+			</span>
+		</span>
+	
+		</div></a></div><div class="uabb-social-share-link-wrap"><a class="uabb-social-share-link uabb-social-share-2" href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.monami.ie%2F2023%2Fsimon-harris-visits-coonagh-engineering-campus-tus%2F" target="_blank" onclick="window.open(this.href,'social-share','left=20,top=20,width=500,height=500,toolbar=1,resizable=0');return false;"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+				<i class="ua-icon ua-icon-facebook-with-circle"></i>
+			</span>
+		</span>
+	
+		</div></a></div><div class="uabb-social-share-link-wrap"><a class="uabb-social-share-link uabb-social-share-3" href="https://twitter.com/share?url=https%3A%2F%2Fwww.monami.ie%2F2023%2Fsimon-harris-visits-coonagh-engineering-campus-tus%2F" target="_blank" onclick="window.open(this.href,'social-share','left=20,top=20,width=500,height=500,toolbar=1,resizable=0');return false;"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+				<i class="ua-icon ua-icon-twitter-with-circle"></i>
+			</span>
+		</span>
+	
+		</div></a></div></div>
+
+	</div>
+</div>
+
+<div class="fl-col-group fl-node-5f60d2391ae5e fl-col-group-nested" data-node="5f60d2391ae5e">
+			<div class="fl-col fl-node-5f60d2391af4e" data-node="5f60d2391af4e">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-fl-post-content fl-node-5f60d17524972" data-node="5f60d17524972">
+	<div class="fl-module-content fl-node-content">
+		<p>Minister for Further &amp; Higher Education, Research, Innovation &amp; Science, Simon Harris visited our site at the Coonagh Campus, TUS.</p>
+<p>The Coonagh Campus will create a centre of excellence for manufacturing and other engineering activities in the region. The €24 million facility will allow for the expansion of technical workshop spaces, teaching spaces and social learning spaces and is expected to open in January 2024.</p>
+<p>The increased space will provide students with new workshops, laboratories and research facilities. It will also provide space for manufacturing engineering, other engineering activities and apprenticeship programmes.</p>
+<p>&nbsp;</p>
+<p><img decoding="async" class="alignnone size-medium wp-image-11911" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20500%20339'%3E%3C/svg%3E" alt="" width="500" height="339" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-500x339.jpg 500w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-1024x694.jpg 1024w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-768x520.jpg 768w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-1536x1040.jpg 1536w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-2048x1387.jpg 2048w" data-lazy-sizes="(max-width: 500px) 100vw, 500px" data-lazy-src="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-500x339.jpg"><noscript><img decoding="async" class="alignnone size-medium wp-image-11911" src="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-500x339.jpg" alt="" width="500" height="339" srcset="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-500x339.jpg 500w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-1024x694.jpg 1024w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-768x520.jpg 768w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-1536x1040.jpg 1536w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-2048x1387.jpg 2048w" sizes="(max-width: 500px) 100vw, 500px" /></noscript></p>
+<p>Pictured: Professor Vincent Cunnane (President, TUS), Trevor Cavanagh (Regional Director Monami), Brendan Burke (Project Manager Monami), Minister for Further and Higher Education, Research, Innovation and Science Simon Harris, Damien O’Neill (Project Manager Monami), Bryan Quille (Director Monami) and Jimmy Browne (Vice President Campus Services &amp; Capital Development TUS)</p>
+<p>&nbsp;</p>
+<p><img decoding="async" class="alignnone size-medium wp-image-11910" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20500%20336'%3E%3C/svg%3E" alt="" width="500" height="336" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-500x336.jpg 500w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-1024x688.jpg 1024w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-768x516.jpg 768w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-1536x1032.jpg 1536w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-2048x1376.jpg 2048w" data-lazy-sizes="(max-width: 500px) 100vw, 500px" data-lazy-src="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-500x336.jpg"><noscript><img decoding="async" class="alignnone size-medium wp-image-11910" src="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-500x336.jpg" alt="" width="500" height="336" srcset="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-500x336.jpg 500w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-1024x688.jpg 1024w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-768x516.jpg 768w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-1536x1032.jpg 1536w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-006-2048x1376.jpg 2048w" sizes="(max-width: 500px) 100vw, 500px" /></noscript></p>
+<p style="text-align: left;">Pictured: Cllr. Olivia O’Sullivan, Bryan Quille (Director Monami), Dr. Maria Kyne (Dean of the Faculty of Engineering and the Built Environment TUS), Minister for Further and Higher Education, Research, Innovation and Science Simon Harris, Professor Vincent Cunnane (President, TUS), Josephine Feehily (TUS Governing Body Chair), Ciaran McCaffrey (HEA) and Jimmy Browne (Vice President Campus Services &amp; Capital Development TUS)</p>
+<p>&nbsp;</p>
+<p><a href="https://www.instagram.com/reel/Ctl6sNIqRm5/?igshid=MTc4MmM1YmI2Ng==">https://www.instagram.com/reel/Ctl6sNIqRm5/?igshid=MTc4MmM1YmI2Ng==</a></p>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-5f60d2391af53 fl-col-small" data-node="5f60d2391af53">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-pp-image fl-node-5f60d42fe2a50" data-node="5f60d42fe2a50">
+	<div class="fl-module-content fl-node-content">
+		<div class="pp-photo-container">
+	<div class="pp-photo pp-photo-align-center pp-photo-align-responsive-default" itemscope="" itemtype="http://schema.org/ImageObject">
+		<div class="pp-photo-content">
+			<div class="pp-photo-content-inner">
+									<img decoding="async" class="pp-photo-img wp-image-11911 size-large" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20694'%3E%3C/svg%3E" alt="TUS - Simon Harris" itemprop="image" height="694" width="1024" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-1024x694.jpg 1024w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-500x339.jpg 500w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-768x520.jpg 768w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-1536x1040.jpg 1536w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-2048x1387.jpg 2048w" data-lazy-sizes="(max-width: 1024px) 100vw, 1024px" title="TUS - Simon Harris" data-lazy-src="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-1024x694.jpg"><noscript><img decoding="async" class="pp-photo-img wp-image-11911 size-large" src="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-1024x694.jpg" alt="TUS - Simon Harris" itemprop="image" height="694" width="1024" srcset="https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-1024x694.jpg 1024w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-500x339.jpg 500w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-768x520.jpg 768w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-1536x1040.jpg 1536w, https://www.monami.ie/wp-content/uploads/Min-Harris-Coonagh-007-2048x1387.jpg 2048w" sizes="(max-width: 1024px) 100vw, 1024px" title="TUS - Simon Harris"  /></noscript>
+					<div class="pp-overlay-bg"></div>
+												</div>
+					</div>
+	</div>
+</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+<div class="fl-module fl-module-fl-post-navigation fl-node-5f60d17524979" data-node="5f60d17524979">
+	<div class="fl-module-content fl-node-content">
+		
+	        <nav class="navigation post-navigation" aria-label="Posts">
+	                <span class="screen-reader-text">Posts navigation</span>
+	                <div class="nav-links"><div class="nav-previous"><a href="monami-signs-contracts-for-the-completion-of-the-coonagh-engineering-campus-for-the-technological-university-of-the-shannon-tus.html" rel="prev">← Monami Signs Contracts for the Completion of the Coonagh Engineering Campus at the Technological  University of the Shannon (TUS) !</a></div><div class="nav-next"><a href="monami-sponsoring-the-2023-kpmg-womens-irish-open-at-dromoland.html" rel="next">Monami Sponsoring the 2023 KPMG Women’s Irish Open at Dromoland! →</a></div></div>
+	        </nav>	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</div><div class="uabb-js-breakpoint" style="display: none;"></div>			</div><!-- #primary -->
+
+			
+				</div> <!-- ast-container -->
+	</div><!-- #content -->
+<footer class="fl-builder-content fl-builder-content-2023 fl-builder-global-templates-locked" data-post-id="2023" data-type="footer" itemscope="itemscope" itemtype="http://schema.org/WPFooter"><div class="fl-row fl-row-full-width fl-row-bg-none fl-node-jpnq217c4hwu fl-row-default-height fl-row-align-center" data-node="jpnq217c4hwu">
+	<div class="fl-row-content-wrap">
+		<div class="uabb-row-separator uabb-top-row-separator">
+</div>
+						<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-yz70qs9hmoun" data-node="yz70qs9hmoun">
+			<div class="fl-col fl-node-wpl4fgjebs3z" data-node="wpl4fgjebs3z">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-pp-image-carousel fl-node-odheslvgktuf gs" data-node="odheslvgktuf">
+	<div class="fl-module-content fl-node-content">
+		<div class="pp-image-carousel-wrapper">
+		<div class="pp-image-carousel swiper-container pp-carousel-navigation-outside" role="region" aria-label="Slider">
+		<div class="swiper-wrapper">
+							<div class="pp-image-carousel-item swiper-slide" role="group" aria-label="Slide 1">
+					
+					<div class="pp-carousel-image-container">
+						<figure class="swiper-slide-inner">
+														
+							<img decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%20150'%3E%3C/svg%3E" alt="" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/ISO-45001-resized-1-150x150.png 150w, https://www.monami.ie/wp-content/uploads/ISO-45001-resized-1-50x50.png 50w, https://www.monami.ie/wp-content/uploads/ISO-45001-resized-1.png 200w" width="150" height="150" data-lazy-src="https://www.monami.ie/wp-content/uploads/ISO-45001-resized-1-150x150.png"><noscript><img decoding="async" class="swiper-slide-image" src="https://www.monami.ie/wp-content/uploads/ISO-45001-resized-1-150x150.png" alt="" srcset="https://www.monami.ie/wp-content/uploads/ISO-45001-resized-1-150x150.png 150w, https://www.monami.ie/wp-content/uploads/ISO-45001-resized-1-50x50.png 50w, https://www.monami.ie/wp-content/uploads/ISO-45001-resized-1.png 200w" width="150" height="150" /></noscript>
+							
+							
+													</figure>
+					</div>
+
+									</div>
+								<div class="pp-image-carousel-item swiper-slide" role="group" aria-label="Slide 2">
+					
+					<div class="pp-carousel-image-container">
+						<figure class="swiper-slide-inner">
+														
+							<img decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%20150'%3E%3C/svg%3E" alt="" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/ISO-14001-1-150x150.png 150w, https://www.monami.ie/wp-content/uploads/ISO-14001-1-50x50.png 50w, https://www.monami.ie/wp-content/uploads/ISO-14001-1.png 200w" width="150" height="150" data-lazy-src="https://www.monami.ie/wp-content/uploads/ISO-14001-1-150x150.png"><noscript><img decoding="async" class="swiper-slide-image" src="https://www.monami.ie/wp-content/uploads/ISO-14001-1-150x150.png" alt="" srcset="https://www.monami.ie/wp-content/uploads/ISO-14001-1-150x150.png 150w, https://www.monami.ie/wp-content/uploads/ISO-14001-1-50x50.png 50w, https://www.monami.ie/wp-content/uploads/ISO-14001-1.png 200w" width="150" height="150" /></noscript>
+							
+							
+													</figure>
+					</div>
+
+									</div>
+								<div class="pp-image-carousel-item swiper-slide" role="group" aria-label="Slide 3">
+					
+					<div class="pp-carousel-image-container">
+						<figure class="swiper-slide-inner">
+														
+							<img decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%20150'%3E%3C/svg%3E" alt="" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/ISO-9001-1-150x150.png 150w, https://www.monami.ie/wp-content/uploads/ISO-9001-1-50x50.png 50w, https://www.monami.ie/wp-content/uploads/ISO-9001-1.png 200w" width="150" height="150" data-lazy-src="https://www.monami.ie/wp-content/uploads/ISO-9001-1-150x150.png"><noscript><img decoding="async" class="swiper-slide-image" src="https://www.monami.ie/wp-content/uploads/ISO-9001-1-150x150.png" alt="" srcset="https://www.monami.ie/wp-content/uploads/ISO-9001-1-150x150.png 150w, https://www.monami.ie/wp-content/uploads/ISO-9001-1-50x50.png 50w, https://www.monami.ie/wp-content/uploads/ISO-9001-1.png 200w" width="150" height="150" /></noscript>
+							
+							
+													</figure>
+					</div>
+
+									</div>
+								<div class="pp-image-carousel-item swiper-slide" role="group" aria-label="Slide 4">
+					
+					<div class="pp-carousel-image-container">
+						<figure class="swiper-slide-inner">
+														
+							<img decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%20150'%3E%3C/svg%3E" alt="" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/ciri-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/ciri-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/ciri-Logo.jpg 200w" width="150" height="150" data-lazy-src="https://www.monami.ie/wp-content/uploads/ciri-Logo-150x150.jpg"><noscript><img decoding="async" class="swiper-slide-image" src="https://www.monami.ie/wp-content/uploads/ciri-Logo-150x150.jpg" alt="" srcset="https://www.monami.ie/wp-content/uploads/ciri-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/ciri-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/ciri-Logo.jpg 200w" width="150" height="150" /></noscript>
+							
+							
+													</figure>
+					</div>
+
+									</div>
+								<div class="pp-image-carousel-item swiper-slide" role="group" aria-label="Slide 5">
+					
+					<div class="pp-carousel-image-container">
+						<figure class="swiper-slide-inner">
+														
+							<img decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%20150'%3E%3C/svg%3E" alt="" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/coib-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/coib-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/coib-Logo.jpg 200w" width="150" height="150" data-lazy-src="https://www.monami.ie/wp-content/uploads/coib-Logo-150x150.jpg"><noscript><img decoding="async" class="swiper-slide-image" src="https://www.monami.ie/wp-content/uploads/coib-Logo-150x150.jpg" alt="" srcset="https://www.monami.ie/wp-content/uploads/coib-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/coib-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/coib-Logo.jpg 200w" width="150" height="150" /></noscript>
+							
+							
+													</figure>
+					</div>
+
+									</div>
+								<div class="pp-image-carousel-item swiper-slide" role="group" aria-label="Slide 6">
+					
+					<div class="pp-carousel-image-container">
+						<figure class="swiper-slide-inner">
+														
+							<img decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%20150'%3E%3C/svg%3E" alt="" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/NISO-Member-process-e1480519020830-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/NISO-Member-process-e1480519020830-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/NISO-Member-process-e1480519020830-Logo.jpg 200w" width="150" height="150" data-lazy-src="https://www.monami.ie/wp-content/uploads/NISO-Member-process-e1480519020830-Logo-150x150.jpg"><noscript><img decoding="async" class="swiper-slide-image" src="https://www.monami.ie/wp-content/uploads/NISO-Member-process-e1480519020830-Logo-150x150.jpg" alt="" srcset="https://www.monami.ie/wp-content/uploads/NISO-Member-process-e1480519020830-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/NISO-Member-process-e1480519020830-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/NISO-Member-process-e1480519020830-Logo.jpg 200w" width="150" height="150" /></noscript>
+							
+							
+													</figure>
+					</div>
+
+									</div>
+								<div class="pp-image-carousel-item swiper-slide" role="group" aria-label="Slide 7">
+					
+					<div class="pp-carousel-image-container">
+						<figure class="swiper-slide-inner">
+														
+							<img decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%20150'%3E%3C/svg%3E" alt="" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/Master-Builders-Logo-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/Master-Builders-Logo-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/Master-Builders-Logo-Logo.jpg 200w" width="150" height="150" data-lazy-src="https://www.monami.ie/wp-content/uploads/Master-Builders-Logo-Logo-150x150.jpg"><noscript><img decoding="async" class="swiper-slide-image" src="https://www.monami.ie/wp-content/uploads/Master-Builders-Logo-Logo-150x150.jpg" alt="" srcset="https://www.monami.ie/wp-content/uploads/Master-Builders-Logo-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/Master-Builders-Logo-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/Master-Builders-Logo-Logo.jpg 200w" width="150" height="150" /></noscript>
+							
+							
+													</figure>
+					</div>
+
+									</div>
+								<div class="pp-image-carousel-item swiper-slide" role="group" aria-label="Slide 8">
+					
+					<div class="pp-carousel-image-container">
+						<figure class="swiper-slide-inner">
+														
+							<img decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%20150'%3E%3C/svg%3E" alt="" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/cif-e1442915556982-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/cif-e1442915556982-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/cif-e1442915556982-Logo.jpg 200w" width="150" height="150" data-lazy-src="https://www.monami.ie/wp-content/uploads/cif-e1442915556982-Logo-150x150.jpg"><noscript><img decoding="async" class="swiper-slide-image" src="https://www.monami.ie/wp-content/uploads/cif-e1442915556982-Logo-150x150.jpg" alt="" srcset="https://www.monami.ie/wp-content/uploads/cif-e1442915556982-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/cif-e1442915556982-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/cif-e1442915556982-Logo.jpg 200w" width="150" height="150" /></noscript>
+							
+							
+													</figure>
+					</div>
+
+									</div>
+								<div class="pp-image-carousel-item swiper-slide" role="group" aria-label="Slide 9">
+					
+					<div class="pp-carousel-image-container">
+						<figure class="swiper-slide-inner">
+														
+							<img decoding="async" class="swiper-slide-image" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%20150'%3E%3C/svg%3E" alt="" data-lazy-srcset="https://www.monami.ie/wp-content/uploads/2733homebond-pc-457x500-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/2733homebond-pc-457x500-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/2733homebond-pc-457x500-Logo.jpg 200w" width="150" height="150" data-lazy-src="https://www.monami.ie/wp-content/uploads/2733homebond-pc-457x500-Logo-150x150.jpg"><noscript><img decoding="async" class="swiper-slide-image" src="https://www.monami.ie/wp-content/uploads/2733homebond-pc-457x500-Logo-150x150.jpg" alt="" srcset="https://www.monami.ie/wp-content/uploads/2733homebond-pc-457x500-Logo-150x150.jpg 150w, https://www.monami.ie/wp-content/uploads/2733homebond-pc-457x500-Logo-50x50.jpg 50w, https://www.monami.ie/wp-content/uploads/2733homebond-pc-457x500-Logo.jpg 200w" width="150" height="150" /></noscript>
+							
+							
+													</figure>
+					</div>
+
+									</div>
+						</div>
+
+					
+						<!-- pagination -->
+			<div class="swiper-pagination" data-captions="[&quot;Slide 1&quot;,&quot;Slide 2&quot;,&quot;Slide 3&quot;,&quot;Slide 4&quot;,&quot;Slide 5&quot;,&quot;Slide 6&quot;,&quot;Slide 7&quot;,&quot;Slide 8&quot;,&quot;Slide 9&quot;]"></div>
+						</div>
+	</div>	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-fixed-width fl-row-bg-none fl-node-qwd2z5b60k3l fl-row-default-height fl-row-align-center" data-node="qwd2z5b60k3l">
+	<div class="fl-row-content-wrap">
+		<div class="uabb-row-separator uabb-top-row-separator">
+</div>
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-v1j0axt2gnph" data-node="v1j0axt2gnph">
+			<div class="fl-col fl-node-41o7tq56389x" data-node="41o7tq56389x">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-rich-text fl-node-g0j4uisprxtv" data-node="g0j4uisprxtv">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p><strong>Head Office Galway</strong></p>
+<p>Unit 12 Briarhill Business Park<br>
+Ballybrit<br>
+Co. Galway<br>
+H91 HH76</p>
+</div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-98gmclx0sji7 fl-col-small" data-node="98gmclx0sji7">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-rich-text fl-node-y7hi184gn30k" data-node="y7hi184gn30k">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p><strong>CONTACT US</strong></p>
+<p>Email: <a href="mailto:info@monami.ie">info@monami.ie</a><br>
+Galway: +353 (0) 91 876312<br>
+Dublin: +353 (0) 1 4568461<br>
+Limerick: +353 (0) 61 294362</p>
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-icon-group fl-node-roi3pa8qtuhj" data-node="roi3pa8qtuhj">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-icon-group">
+	<span class="fl-icon">
+								<a href="https://ie.linkedin.com/company/monami-construction" target="_self">
+							<i class="ua-icon ua-icon-linkedin-with-circle" aria-hidden="true"></i>
+						</a>
+			</span>
+		<span class="fl-icon">
+								<a href="https://twitter.com/Monami_Const" target="_self">
+							<i class="ua-icon ua-icon-twitter-with-circle" aria-hidden="true"></i>
+						</a>
+			</span>
+		<span class="fl-icon">
+								<a href="https://www.facebook.com/monamiconstruction/" target="_self">
+							<i class="ua-icon ua-icon-facebook-with-circle" aria-hidden="true"></i>
+						</a>
+			</span>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-fixed-width fl-row-bg-none fl-node-ez3ownb1m0yf fl-row-default-height fl-row-align-center" data-node="ez3ownb1m0yf">
+	<div class="fl-row-content-wrap">
+		<div class="uabb-row-separator uabb-top-row-separator">
+</div>
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-0ak8f67vptmu" data-node="0ak8f67vptmu">
+			<div class="fl-col fl-node-yqn7pzrwajbx" data-node="yqn7pzrwajbx">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-menu fl-node-6q4h5elvaxt1" data-node="6q4h5elvaxt1">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-menu fl-menu-responsive-toggle-mobile">
+	<button class="fl-menu-mobile-toggle hamburger" aria-label="Menu"><span class="fl-menu-icon svg-container"><svg version="1.1" class="hamburger-menu" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<rect class="fl-hamburger-menu-top" width="512" height="102"></rect>
+<rect class="fl-hamburger-menu-middle" y="205" width="512" height="102"></rect>
+<rect class="fl-hamburger-menu-bottom" y="410" width="512" height="102"></rect>
+</svg>
+</span></button>	<div class="fl-clear"></div>
+	<nav aria-label="Menu" itemscope="itemscope" itemtype="https://schema.org/SiteNavigationElement"><ul id="menu-footer" class="menu fl-menu-horizontal fl-toggle-none"><li id="menu-item-11704" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy"><a href="privacy-policy.html">Privacy Policy</a></li><li id="menu-item-11705" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="cookie-policy-eu.html">Cookie Policy (EU)</a></li></ul></nav></div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-full-width fl-row-bg-color fl-node-9v81zxbg6yis fl-row-default-height fl-row-align-center" data-node="9v81zxbg6yis">
+	<div class="fl-row-content-wrap">
+		<div class="uabb-row-separator uabb-top-row-separator">
+</div>
+						<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-wgyp8jcxl0iu fl-col-group-equal-height fl-col-group-align-center" data-node="wgyp8jcxl0iu">
+			<div class="fl-col fl-node-1zwo2i7x3r4t fl-col-small" data-node="1zwo2i7x3r4t">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-rich-text fl-node-u9ozmbnac571" data-node="u9ozmbnac571">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p style="text-align: center;">© 2024 Monami Construction Ireland.</p>
+</div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-5c62sn198vbp fl-col-small" data-node="5c62sn198vbp">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-pp-social-icons fl-node-5te60pjv1mzf" data-node="5te60pjv1mzf">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="pp-social-icons pp-social-icons-horizontal">
+	<span class="pp-social-icon" itemscope="" itemtype="https://schema.org/Organization">
+		<link itemprop="url" href="https://www.monami.ie">
+		<a itemprop="sameAs" href="https://www.facebook.com/monamiconstruction" target="_blank" title="Facebook" aria-label="Facebook" role="button" rel="noopener noreferrer external">
+							<i class="fab fa-facebook"></i>
+					</a>
+	</span>
+		<span class="pp-social-icon" itemscope="" itemtype="https://schema.org/Organization">
+		<link itemprop="url" href="https://www.monami.ie">
+		<a itemprop="sameAs" href="https://ie.linkedin.com/company/monami-construction" target="_blank" title="LinkedIn" aria-label="LinkedIn" role="button" rel="noopener noreferrer external">
+							<i class="fab fa-linkedin"></i>
+					</a>
+	</span>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-ypx9mzf1n4ae fl-col-small" data-node="ypx9mzf1n4ae">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-rich-text fl-node-7xu4ntse26pk" data-node="7xu4ntse26pk">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p><a title="Website Design Ireland" href="http://www.martec.ie/service/web-design/" target="_blank" rel="noopener">Website Design Ireland</a> by <a href="http://www.martec.ie" target="_blank" rel="noopener">Martec</a></p>
+</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</footer><div class="uabb-js-breakpoint" style="display: none;"></div>	</div><!-- #page -->
+
+<!-- Consent Management powered by Complianz | GDPR/CCPA Cookie Consent https://wordpress.org/plugins/complianz-gdpr -->
+<div id="cmplz-cookiebanner-container"><div class="cmplz-cookiebanner cmplz-hidden banner-1 bottom-right-view-preferences optin cmplz-bottom-right cmplz-categories-type-view-preferences" aria-modal="true" data-nosnippet="true" role="dialog" aria-live="polite" aria-labelledby="cmplz-header-1-optin" aria-describedby="cmplz-message-1-optin">
+	<div class="cmplz-header">
+		<div class="cmplz-logo"></div>
+		<div class="cmplz-title" id="cmplz-header-1-optin">Manage Cookie Consent</div>
+		<div class="cmplz-close" tabindex="0" role="button" aria-label="Close dialog">
+			<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="times" class="svg-inline--fa fa-times fa-w-11" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512"><path fill="currentColor" d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"></path></svg>
+		</div>
+	</div>
+
+	<div class="cmplz-divider cmplz-divider-header"></div>
+	<div class="cmplz-body">
+		<div class="cmplz-message" id="cmplz-message-1-optin">To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.</div>
+		<!-- categories start -->
+		<div class="cmplz-categories">
+			<details class="cmplz-category cmplz-functional">
+				<summary>
+						<span class="cmplz-category-header">
+							<span class="cmplz-category-title">Functional</span>
+							<span class="cmplz-always-active">
+								<span class="cmplz-banner-checkbox">
+									<input type="checkbox" id="cmplz-functional-optin" data-category="cmplz_functional" class="cmplz-consent-checkbox cmplz-functional" size="40" value="1">
+									<label class="cmplz-label" for="cmplz-functional-optin" tabindex="0"><span class="screen-reader-text">Functional</span></label>
+								</span>
+								Always active							</span>
+							<span class="cmplz-icon cmplz-open">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="18"><path d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"></path></svg>
+							</span>
+						</span>
+				</summary>
+				<div class="cmplz-description">
+					<span class="cmplz-description-functional">The technical storage or access is strictly necessary for the legitimate purpose of enabling the use of a specific service explicitly requested by the subscriber or user, or for the sole purpose of carrying out the transmission of a communication over an electronic communications network.</span>
+				</div>
+			</details>
+
+			<details class="cmplz-category cmplz-preferences">
+				<summary>
+						<span class="cmplz-category-header">
+							<span class="cmplz-category-title">Preferences</span>
+							<span class="cmplz-banner-checkbox">
+								<input type="checkbox" id="cmplz-preferences-optin" data-category="cmplz_preferences" class="cmplz-consent-checkbox cmplz-preferences" size="40" value="1">
+								<label class="cmplz-label" for="cmplz-preferences-optin" tabindex="0"><span class="screen-reader-text">Preferences</span></label>
+							</span>
+							<span class="cmplz-icon cmplz-open">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="18"><path d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"></path></svg>
+							</span>
+						</span>
+				</summary>
+				<div class="cmplz-description">
+					<span class="cmplz-description-preferences">The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user.</span>
+				</div>
+			</details>
+
+			<details class="cmplz-category cmplz-statistics">
+				<summary>
+						<span class="cmplz-category-header">
+							<span class="cmplz-category-title">Statistics</span>
+							<span class="cmplz-banner-checkbox">
+								<input type="checkbox" id="cmplz-statistics-optin" data-category="cmplz_statistics" class="cmplz-consent-checkbox cmplz-statistics" size="40" value="1">
+								<label class="cmplz-label" for="cmplz-statistics-optin" tabindex="0"><span class="screen-reader-text">Statistics</span></label>
+							</span>
+							<span class="cmplz-icon cmplz-open">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="18"><path d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"></path></svg>
+							</span>
+						</span>
+				</summary>
+				<div class="cmplz-description">
+					<span class="cmplz-description-statistics">The technical storage or access that is used exclusively for statistical purposes.</span>
+					<span class="cmplz-description-statistics-anonymous">The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you.</span>
+				</div>
+			</details>
+			<details class="cmplz-category cmplz-marketing">
+				<summary>
+						<span class="cmplz-category-header">
+							<span class="cmplz-category-title">Marketing</span>
+							<span class="cmplz-banner-checkbox">
+								<input type="checkbox" id="cmplz-marketing-optin" data-category="cmplz_marketing" class="cmplz-consent-checkbox cmplz-marketing" size="40" value="1">
+								<label class="cmplz-label" for="cmplz-marketing-optin" tabindex="0"><span class="screen-reader-text">Marketing</span></label>
+							</span>
+							<span class="cmplz-icon cmplz-open">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="18"><path d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"></path></svg>
+							</span>
+						</span>
+				</summary>
+				<div class="cmplz-description">
+					<span class="cmplz-description-marketing">The technical storage or access is required to create user profiles to send advertising, or to track the user on a website or across several websites for similar marketing purposes.</span>
+				</div>
+			</details>
+		</div><!-- categories end -->
+			</div>
+
+	<div class="cmplz-links cmplz-information">
+		<a class="cmplz-link cmplz-manage-options cookie-statement" href="#" data-relative_url="#cmplz-manage-consent-container">Manage options</a>
+		<a class="cmplz-link cmplz-manage-third-parties cookie-statement" href="#" data-relative_url="#cmplz-cookies-overview">Manage services</a>
+		<a class="cmplz-link cmplz-manage-vendors tcf cookie-statement" href="#" data-relative_url="#cmplz-tcf-wrapper">Manage {vendor_count} vendors</a>
+		<a class="cmplz-link cmplz-external cmplz-read-more-purposes tcf" target="_blank" rel="noopener noreferrer nofollow" href="https://cookiedatabase.org/tcf/purposes/">Read more about these purposes</a>
+			</div>
+
+	<div class="cmplz-divider cmplz-footer"></div>
+
+	<div class="cmplz-buttons">
+		<button class="cmplz-btn cmplz-accept">Accept</button>
+		<button class="cmplz-btn cmplz-deny">Deny</button>
+		<button class="cmplz-btn cmplz-view-preferences">View preferences</button>
+		<button class="cmplz-btn cmplz-save-preferences">Save preferences</button>
+		<a class="cmplz-btn cmplz-manage-options tcf cookie-statement" href="#" data-relative_url="#cmplz-manage-consent-container">View preferences</a>
+			</div>
+
+	<div class="cmplz-links cmplz-documents">
+		<a class="cmplz-link cookie-statement" href="#" data-relative_url="">{title}</a>
+		<a class="cmplz-link privacy-statement" href="#" data-relative_url="">{title}</a>
+		<a class="cmplz-link impressum" href="#" data-relative_url="">{title}</a>
+			</div>
+
+</div>
+</div>
+					<div id="cmplz-manage-consent" data-nosnippet="true"><button class="cmplz-btn cmplz-hidden cmplz-manage-consent manage-consent-1">Manage consent</button>
+
+</div>
+<div id="ast-scroll-top" tabindex="0" class="ast-scroll-top-icon ast-scroll-to-top-left" data-on-devices="both">
+	<span class="ast-icon icon-arrow"><svg class="ast-arrow-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" width="26px" height="16.043px" viewBox="57 35.171 26 16.043" enable-background="new 57 35.171 26 16.043" xml:space="preserve">
+                <path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z"></path>
+                </svg></span>	<span class="screen-reader-text">Scroll to Top</span>
+</div>
+<script type="rocketlazyloadscript" src="js/comment-reply.min.js" id="comment-reply-js" async="" data-wp-strategy="async"></script>
+<script id="astra-theme-js-js-extra">
+var astra = {"break_point":"921","isRtl":"","is_scroll_to_id":"","is_scroll_to_top":"1","is_header_footer_builder_active":"1","responsive_cart_click":"flyout","revealEffectEnable":"","edit_post_url":"https:\/\/www.monami.ie\/wp-admin\/post.php?post={{id}}&action=edit","ajax_url":"https:\/\/www.monami.ie\/wp-admin\/admin-ajax.php","infinite_count":"2","infinite_total":"0","pagination":"number","infinite_scroll_event":"scroll","no_more_post_message":"No more posts to show.","grid_layout":"1","site_url":"https:\/\/www.monami.ie","blogArchiveTitleLayout":"","blogArchiveTitleOn":"","show_comments":"Show Comments","masonryEnabled":"","blogMasonryBreakPoint":"921"};
+</script>
+<script type="rocketlazyloadscript" src="js/frontend.min.js" id="astra-theme-js-js" defer=""></script>
+<script type="rocketlazyloadscript" src="js/jquery.imagesloaded.min.js" id="imagesloaded-js" defer=""></script>
+<script type="rocketlazyloadscript" src="js/jquery.ba-throttle-debounce.min.js" id="jquery-throttle-js" defer=""></script>
+<script type="rocketlazyloadscript" src="js/swiper.jquery.min.js" id="jquery-swiper-js" defer=""></script>
+<script type="rocketlazyloadscript" src="js/jquery.fitvids.min.js" id="jquery-fitvids-js" defer=""></script>
+<script type="rocketlazyloadscript" src="js/jquery.waypoints.min.js" id="jquery-waypoints-js" defer=""></script>
+<script type="rocketlazyloadscript" src="js/1f0743cc4a00cf3a4efedb3b599eeaab-layout-bundle.js" id="fl-builder-layout-bundle-1f0743cc4a00cf3a4efedb3b599eeaab-js" defer=""></script>
+<script id="astra-addon-js-js-extra">
+var astraAddon = {"sticky_active":"","svgIconClose":"<span class=\"ast-icon icon-close\"><svg viewBox=\"0 0 512 512\" aria-hidden=\"true\" role=\"img\" version=\"1.1\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\" xmlns:xlink=\"http:\/\/www.w3.org\/1999\/xlink\" width=\"18px\" height=\"18px\">\n                                <path d=\"M71.029 71.029c9.373-9.372 24.569-9.372 33.942 0L256 222.059l151.029-151.03c9.373-9.372 24.569-9.372 33.942 0 9.372 9.373 9.372 24.569 0 33.942L289.941 256l151.03 151.029c9.372 9.373 9.372 24.569 0 33.942-9.373 9.372-24.569 9.372-33.942 0L256 289.941l-151.029 151.03c-9.373 9.372-24.569 9.372-33.942 0-9.372-9.373-9.372-24.569 0-33.942L222.059 256 71.029 104.971c-9.372-9.373-9.372-24.569 0-33.942z\" \/>\n                            <\/svg><\/span>","hf_account_show_menu_on":"hover","hf_account_action_type":"link","header_main_stick":"0","header_above_stick":"0","header_below_stick":"0","stick_header_meta":"","header_main_stick_meta":"","header_above_stick_meta":"","header_below_stick_meta":"","sticky_header_on_devices":"desktop","sticky_header_style":"none","sticky_hide_on_scroll":"0","break_point":"921","tablet_break_point":"921","mobile_break_point":"544","header_main_shrink":"1","header_logo_width":"","responsive_header_logo_width":{"desktop":"","tablet":"","mobile":""},"stick_origin_position":"","site_layout":"ast-full-width-layout","site_content_width":"1240","site_layout_padded_width":"1200","site_layout_box_width":"1200","header_builder_active":"1","component_limit":"10","is_header_builder_active":"1"};
+</script>
+<script type="rocketlazyloadscript" src="js/astra-addon-66e16c7cdc8848-49809322.js" id="astra-addon-js-js" defer=""></script>
+<script type="rocketlazyloadscript" src="js/purify.min.js" id="astra-dom-purify-js" defer=""></script>
+<script type="rocketlazyloadscript" src="js/heartbeat.js" id="heartbeat-js" defer=""></script>
+<script id="cmplz-cookiebanner-js-extra">
+var complianz = {"prefix":"cmplz_","user_banner_id":"1","set_cookies":[],"block_ajax_content":"","banner_version":"14","version":"7.1.0","store_consent":"","do_not_track_enabled":"","consenttype":"optin","region":"eu","geoip":"","dismiss_timeout":"","disable_cookiebanner":"","soft_cookiewall":"","dismiss_on_scroll":"","cookie_expiry":"365","url":"https:\/\/www.monami.ie\/wp-json\/complianz\/v1\/","locale":"lang=en&locale=en_US","set_cookies_on_root":"","cookie_domain":"","current_policy_id":"14","cookie_path":"\/","categories":{"statistics":"statistics","marketing":"marketing"},"tcf_active":"","placeholdertext":"Click to accept {category} cookies and enable this content","css_file":"https:\/\/www.monami.ie\/wp-content\/uploads\/complianz\/css\/banner-{banner_id}-{type}.css?v=14","page_links":{"eu":{"cookie-statement":{"title":"Cookie Policy ","url":"https:\/\/www.monami.ie\/cookie-policy-eu\/"},"privacy-statement":{"title":"Privacy Policy","url":"https:\/\/www.monami.ie\/privacy-policy\/"}}},"tm_categories":"","forceEnableStats":"","preview":"","clean_cookies":"","aria_label":"Click to accept {category} cookies and enable this content"};
+</script>
+<script type="rocketlazyloadscript" defer="" src="js/complianz.min.js" id="cmplz-cookiebanner-js"></script>
+			<script type="rocketlazyloadscript">
+			/(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
+			</script>
+			<script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async="" src="js/lazyload.min.js"></script>	
+
+
+</body></html><!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1726827873 -->
